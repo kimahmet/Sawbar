@@ -10,16 +10,28 @@ Tiny one-button saw-dodging games that live in your macOS menu bar. Open it, pla
 
 Closing the menu pauses the game. Best scores are stored locally in `UserDefaults`.
 
+## Install
+
+Paste into Terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kimahmet/Sawbar/main/install.sh | bash
+```
+
+This downloads the latest release into `/Applications` (or `~/Applications`) and opens it. Run it again to update. The app is ad-hoc signed and not notarized, so the script clears the macOS download flag. Read [`install.sh`](install.sh) first if you prefer. Or download `Sawbar.zip` from [Releases](https://github.com/kimahmet/Sawbar/releases).
+
+Uninstall: quit Sawbar and delete `Sawbar.app`.
+
 ## Requirements
 
-macOS 26 or later, Xcode 26+ (Swift 6.2).
+macOS 26 or later. Building needs Xcode 26+ (Swift 6.2).
 
 ## Build and run
 
 ```sh
 swift run                  # quick dev run
 swift test                 # game logic tests
-./scripts/bundle.sh        # builds build/Sawbar.app
+./scripts/bundle.sh        # builds build/Sawbar.app and build/Sawbar.zip
 open build/Sawbar.app
 ```
 

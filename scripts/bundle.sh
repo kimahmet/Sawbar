@@ -3,11 +3,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-swift build -c release
+ARCHS=(--arch arm64 --arch x86_64) # universal binary
+swift build -c release "${ARCHS[@]}"
 APP=build/Sawbar.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
-cp "$(swift build -c release --show-bin-path)/Sawbar" "$APP/Contents/MacOS/Sawbar"
+cp "$(swift build -c release "${ARCHS[@]}" --show-bin-path)/Sawbar" "$APP/Contents/MacOS/Sawbar"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -27,4 +28,6 @@ PLIST
 
 # Ad-hoc sign with hardened runtime. For distribution, sign with your own Developer ID locally (never commit it).
 codesign --force --options runtime --sign - "$APP"
-echo "Built $APP"
+rm -f build/Sawbar.zip
+ditto -c -k --keepParent "$APP" build/Sawbar.zip
+echo "Built $APP and build/Sawbar.zip"
