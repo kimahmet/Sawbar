@@ -3,10 +3,7 @@ import ArcadeCore
 
 @main
 struct SawbarApp: App {
-    init() {
-        // No Dock icon, even under `swift run` (the bundled app also sets LSUIElement).
-        NSApplication.shared.setActivationPolicy(.accessory)
-    }
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
     var body: some Scene {
         MenuBarExtra("Sawbar", systemImage: "gear.circle") {
@@ -16,8 +13,17 @@ struct SawbarApp: App {
     }
 }
 
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // No Dock icon, even under `swift run` (the bundled app also sets LSUIElement).
+        NSApp.setActivationPolicy(.accessory)
+        LoginItem.askOnFirstLaunch(appName: "Sawbar")
+    }
+}
+
 struct ContentView: View {
     @AppStorage("selectedGame") private var kind = GameKind.runner
+    @State private var openAtLogin = LoginItem.isEnabled
 
     var body: some View {
         VStack(spacing: 10) {
@@ -36,6 +42,10 @@ struct ContentView: View {
             HStack {
                 BestScore(kind: kind)
                 Spacer()
+                Toggle("Open at Login", isOn: $openAtLogin)
+                    .toggleStyle(.checkbox)
+                    .font(.callout)
+                    .onChange(of: openAtLogin) { _, on in LoginItem.set(on) }
                 Button("Quit", systemImage: "power") { NSApp.terminate(nil) }
                     .keyboardShortcut("q")
                     .buttonStyle(.glass)

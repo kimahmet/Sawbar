@@ -2,13 +2,15 @@
 
 Tiny one-button saw-dodging games that live in your macOS menu bar. Open it, play a round, close it. A calmer alternative to doomscrolling.
 
+![Sawbar's three games: Jump, Flip and Orbit](docs/screenshot.png)
+
 | Game  | Input (Space / ↑ / click) |
 |-------|---------------------------|
 | Jump  | Jump over low saws, stay under high ones |
 | Flip  | Flip gravity between floor and ceiling |
 | Orbit | Reverse direction around the ring |
 
-Closing the menu pauses the game. Best scores are stored locally in `UserDefaults`.
+Closing the menu pauses the game. On first launch Sawbar asks whether to open at login; change it any time with the checkbox in its window. Best scores are stored locally in `UserDefaults`.
 
 ## Install
 
